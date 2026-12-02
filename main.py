@@ -1,24 +1,26 @@
-"""One midnight toast recipe in a single line — max 140 characters.
+"""Midnight toast: a one-line recipe for the late-night toast contest.
 
-Writes the entry line to /output/entry.txt and prints it.
-One slice of bread, four pantry ingredients, five minutes, no skill needed.
+Bread, banana, and chocolate — a sweet midnight snack in a single line.
+Five minutes, one pan, zero skill needed.
 """
 
 import os
 
-# One sentence — the midnight toast recipe itself.
-LINE = "Toast a slice golden, spread peanut butter, drizzle honey, dust chilli flakes — sweet heat, warm crunch, eaten standing up at midnight."
+LINE = "Toast bread, spread chocolate, add sliced banana, drizzle honey, sprinkle cinnamon, serve warm for a cozy midnight treat."
 
-assert len(LINE) <= 140, f"entry too long: {len(LINE)} chars"
-assert "\n" not in LINE, "entry must be a single line"
+assert len(LINE) <= 140
+assert "\n" not in LINE
+
 
 def main():
+    # Output dir comes from the environment; default is /output.
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    # Write exactly one line — the entry itself.
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
     print(LINE)
+
 
 if __name__ == "__main__":
     main()
